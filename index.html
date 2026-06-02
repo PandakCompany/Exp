@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Converter Tanggal ke Timestamp PHP</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f9; color: #333; }
+        .container { max-width: 450px; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { margin-top: 0; color: #0056b3; }
+        label { display: block; margin: 15px 0 5px; font-weight: bold; }
+        input, button { width: 100%; padding: 10px; box-sizing: border-radius; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; }
+        button { background-color: #007bff; color: white; border: none; cursor: pointer; font-weight: bold; }
+        button:hover { background-color: #0056b3; }
+        .result { background: #e9ecef; padding: 15px; border-left: 5px solid #28a745; font-family: monospace; font-size: 18px; display: none; word-break: break-all; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Tanggal ke Timestamp PHP</h2>
+    
+    <label for="inputDate">Pilih Tanggal Expired:</label>
+    <input type="date" id="inputDate">
+    
+    <button onclick="convertToTimestamp()">Generate Kode PHP</button>
+    
+    <div id="outputResult" class="result"></div>
+</div>
+
+<script>
+function convertToTimestamp() {
+    const dateVal = document.getElementById('inputDate').value;
+    if (!dateVal) {
+        alert('Silakan pilih tanggal terlebih dahulu!');
+        return;
+    }
+    
+    // Membuat objek Date berdasarkan tanggal yang dipilih (pukul 23:59:59 di akhir hari tersebut)
+    const targetDate = new Date(dateVal + 'T23:59:59');
+    
+    // JavaScript menggunakan milidetik, PHP menggunakan detik, jadi dibagi 1000
+    const timestampPHP = Math.floor(targetDate.getTime() / 1000);
+    
+    const outputDiv = document.getElementById('outputResult');
+    outputDiv.style.display = 'block';
+    outputDiv.innerHTML = `<strong>Unix Timestamp:</strong> ${timestampPHP}<br><br>
+                           <strong>Potongan Kode PHP:</strong><br>
+                           <code>$waktu_expired = ${timestampPHP};</code>`;
+}
+</script>
+
+</body>
+</html>
